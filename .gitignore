@@ -49,3 +49,5 @@ node_modules/
 /desktop-app/src-tauri/resources/tools/
 /desktop-app/src-tauri/resources/build-manifest.json
 /desktop-app/src-tauri/resources/licenses/
+
+/desktop-app/src-tauri/resources/renderer/

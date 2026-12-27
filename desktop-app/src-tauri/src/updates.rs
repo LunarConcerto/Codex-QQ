@@ -83,7 +83,7 @@ pub fn valid_source(u: &Update) -> bool {
         && u.download_url.host_str() == Some("github.com")
         && u.download_url
             .path()
-            .starts_with("/IIMovoMII/Codex-QQ/releases/download/app-v")
+            .starts_with("/LunarConcerto/Codex-QQ/releases/download/app-v")
 }
 async fn check(app: &AppHandle) -> Result<serde_json::Value, String> {
     let mut update = app

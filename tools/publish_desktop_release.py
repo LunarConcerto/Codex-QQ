@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-REPOSITORY='IIMovoMII/Codex-QQ'
+REPOSITORY='LunarConcerto/Codex-QQ'
 
 def run(*args, **kwargs):
     return subprocess.run(list(args),check=True,**kwargs)

@@ -16,7 +16,7 @@ function Get-LocalSigningMaterial($expectedKey) {
   } else {
     Add-Type -AssemblyName System.Security.Cryptography.ProtectedData
   }
-  $paths = @($env:LOCALAPPDATA, $env:APPDATA) | ForEach-Object { Join-Path $_ 'CodexQQSigning/desktop.dpapi' }
+  $paths = @($env:LOCALAPPDATA, $env:APPDATA) | ForEach-Object { Join-Path $_ 'CodexQQSigning/LunarConcerto-CodexQQ.dpapi' }
   foreach ($path in $paths) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { continue }
     $clear = $null

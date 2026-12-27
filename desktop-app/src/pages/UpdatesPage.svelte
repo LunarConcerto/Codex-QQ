@@ -75,7 +75,7 @@
   {/if}
 
   <section class="page-section">
-    <div class="section-heading"><h2>发布说明</h2><button class="text-button" onclick={() => void app.run('open_allowed_url', () => {}, { url: 'https://github.com/IIMovoMII/Codex-QQ/releases' })}>在浏览器查看 <Icon name="external" size={15}/></button></div>
+    <div class="section-heading"><h2>发布说明</h2><button class="text-button" onclick={() => void app.run('open_allowed_url', () => {}, { url: 'https://github.com/LunarConcerto/Codex-QQ/releases' })}>在浏览器查看 <Icon name="external" size={15}/></button></div>
     <div class="surface release-notes"><article><span class="release-date">{app.preview ? '设计预览' : '当前安装'}</span><h3>Codex QQ 助手 v{currentVersion}</h3><p class="muted small">{notes || '检查更新后会在这里显示远端版本说明。'}</p></article><div class="divider"></div><div class="spread"><span class="muted small">{app.preview ? '预览版本不代表已发布资产。' : 'Windows x64 · Tauri / WebView2'}</span><Button variant="ghost" icon="copy" onclick={() => void copyVersion()}>复制版本信息</Button></div></div>
   </section>
 

@@ -24,7 +24,7 @@ def check(root: Path) -> None:
         assert db.execute('SELECT json_valid(?)', ('{}',)).fetchone()[0]==1
     result=subprocess.run([str(root/'gateway.exe'),'--version'],capture_output=True,timeout=10,
                           creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-    if result.returncode or b'1.5.0-desktop-control.6' not in result.stdout+result.stderr:
+    if result.returncode or b'1.5.0-desktop-control.7' not in result.stdout+result.stderr:
         raise ValueError('gateway_version_invalid')
     # Exercise the exact script entry points in a fresh isolated interpreter.
     # In-process package imports can hide missing embedded-Python search paths.

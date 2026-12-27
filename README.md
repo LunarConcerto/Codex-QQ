@@ -8,9 +8,9 @@
 任务完成、出错、需要你决定时收到提醒；引用一条消息，就能回到对应对话。
 
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4)](docs/install.md)
-[![桌面应用](https://img.shields.io/badge/桌面应用-1.0.3-0078D4)](https://github.com/IIMovoMII/Codex-QQ/releases/tag/app-v1.0.3)
-[![检查](https://github.com/IIMovoMII/Codex-QQ/actions/workflows/check.yml/badge.svg)](https://github.com/IIMovoMII/Codex-QQ/actions/workflows/check.yml)
-[![配套网关](https://img.shields.io/github/v/release/IIMovoMII/Codex-QQ?filter=v%2A&label=配套网关)](https://github.com/IIMovoMII/Codex-QQ/releases)
+[![桌面应用](https://img.shields.io/badge/桌面应用-1.1.0-0078D4)](https://github.com/LunarConcerto/Codex-QQ/releases/tag/app-v1.1.0)
+[![检查](https://github.com/LunarConcerto/Codex-QQ/actions/workflows/check.yml/badge.svg)](https://github.com/LunarConcerto/Codex-QQ/actions/workflows/check.yml)
+[![配套网关](https://img.shields.io/github/v/release/LunarConcerto/Codex-QQ?filter=v%2A&label=配套网关)](https://github.com/LunarConcerto/Codex-QQ/releases)
 [![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 [桌面应用](#桌面应用) · [一句话安装](#一句话安装) · [操作手册](docs/usage.md) · [回复与动作对照](docs/reply-action-reference.md) · [常见问题](docs/troubleshooting.md) · [参与开发](docs/development.md)
@@ -34,7 +34,7 @@
 
 这条回复会发回**原来的 Codex 对话**，不用在手机上输入长长的对话编号。
 
-> 上面是虚构的交互示例。实际提醒会保留引用定位信息；较长回复会截短，完整内容仍在电脑上。
+> 上面是虚构的交互示例。实际提醒会保留引用定位信息；在「设置 → 消息」可以选择智能、Markdown、图片或纯文本。长文和公式可自动转图，回复短码可区分同时进行的多个对话。
 
 ## 能做什么
 
@@ -71,14 +71,14 @@
 
 新版提供中文安装器、首次配置向导、状态概览、QQ 与 Codex 连接、通知记录、设置、更新及诊断页面。安装包内置 Python 和配套网关，使用 Windows WebView2；日常运行无需 Node、开发服务器或单独安装 Python。
 
-1.0.2 及更早版本请下载新版 EXE 覆盖安装一次。升级保留原绑定和数据，后续版本可在应用内更新。[下载 1.0.3 中文安装包](https://github.com/IIMovoMII/Codex-QQ/releases/download/app-v1.0.3/CodexQQ-Setup-1.0.3-windows-x64.exe) · [发行说明与校验文件](https://github.com/IIMovoMII/Codex-QQ/releases/tag/app-v1.0.3) · [安装指南](docs/install.md) · [桌面开发说明](desktop-app/README.md)
+从上游或旧版本切换时请下载新版 EXE 覆盖安装一次。升级保留原绑定和数据，后续版本可在应用内更新。[下载 1.1.0 中文安装包](https://github.com/LunarConcerto/Codex-QQ/releases/download/app-v1.1.0/CodexQQ-Setup-1.1.0-windows-x64.exe) · [发行说明与校验文件](https://github.com/LunarConcerto/Codex-QQ/releases/tag/app-v1.1.0) · [安装指南](docs/install.md) · [桌面开发说明](desktop-app/README.md)
 
 ### 一句话安装
 
 把这句话发给**能操作你本机文件和终端的 Codex、Claude 等智能体**：
 
 ~~~text
-阅读 https://github.com/IIMovoMII/Codex-QQ ，按照智能体安装指南在我的电脑上部署 Codex-QQ。
+阅读 https://github.com/LunarConcerto/Codex-QQ ，按照智能体安装指南在我的电脑上部署 Codex-QQ。
 ~~~
 
 智能体会按[安装指南](docs/agent-install.md)获取官方发行资产、核对 SHA-256 并运行中文桌面安装器。首次使用向导会说明创建机器人、查找 AppID/AppSecret 和加入本人测试 QQ 的步骤，再由你在本机填写凭据和绑定。没有本机操作能力的网页聊天可提供同样的步骤指导。
@@ -127,7 +127,7 @@ QQ 的消息额度、频率和可见性受平台规则影响；“接口接受�
 
 你允许的 QQ 身份可以指挥本机 Codex，能力取决于目标对话的权限。请只绑定自己的身份，保护好机器人密钥和 QQ 账号。
 
-提醒可能包含对话标题、模型名称、回复摘要、问题或错误摘要；QQ 不是端到端加密的私人执行通道。源码仓库不包含作者的密钥、绑定、聊天历史或运行数据。详见[隐私与安全说明](SECURITY.md)。
+提醒可能包含对话标题、模型名称、任务完成正文、问题或错误摘要；QQ 不是端到端加密的私人执行通道。源码仓库不包含作者的密钥、绑定、聊天历史或运行数据。详见[隐私与安全说明](SECURITY.md)。
 
 ## 开发与反馈
 

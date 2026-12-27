@@ -1,0 +1,95 @@
+name: Build Windows desktop release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 65
+    env:
+      PYTHONUTF8: '1'
+      CARGO_TARGET_DIR: D:\qq-target
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.14.0'
+          cache: npm
+          cache-dependency-path: desktop-app/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable-x86_64-pc-windows-gnu
+          targets: x86_64-pc-windows-gnu
+      - uses: msys2/setup-msys2@v2
+        id: msys
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc
+          path-type: inherit
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop-app/src-tauri -> D:\qq-target
+          cache-on-failure: true
+      - name: Validate source and frontend
+        shell: pwsh
+        run: |
+          python -X utf8 tools/check_publication.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cd desktop-app
+          npm ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm test
+      - name: Verify embedded service and offline rendering
+        shell: pwsh
+        run: |
+          python -X utf8 tools/prepare_desktop_package.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $r = (Resolve-Path desktop-app/src-tauri/resources).Path
+          & "$r/python/python.exe" -I -B -X utf8 -m codex_desktop_weixin.package_health $r
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          '{"title":"Offline smoke","body":"## Table\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\n$$x^2$$","theme":"dark"}' | & "$r/renderer/node.exe" "$r/renderer/render-reply.mjs" "$env:RUNNER_TEMP"
+          if ($LASTEXITCODE -or !(Test-Path "$env:RUNNER_TEMP/0.png")) { throw 'Render failed' }
+      - name: Build NSIS installer for offline update signing
+        shell: pwsh
+        working-directory: desktop-app
+        run: |
+          $env:PATH = "${{ steps.msys.outputs.msys2-location }}\ucrt64\bin;C:\msys64\ucrt64\bin;$env:USERPROFILE\.cargo\bin;$env:PATH"
+          x86_64-w64-mingw32-gcc --version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          '{"bundle":{"createUpdaterArtifacts":false}}' | Set-Content "$env:RUNNER_TEMP/bundle.json" -Encoding utf8
+          npm run tauri -- build --config "$env:RUNNER_TEMP/bundle.json" --target x86_64-pc-windows-gnu -- --locked
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $out = "$env:CARGO_TARGET_DIR/x86_64-pc-windows-gnu/release"
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $exe = @(Get-ChildItem "$out/bundle/nsis/*-setup.exe")
+          if ($exe.Count -ne 1) { throw 'Expected exactly one installer' }
+          New-Item -ItemType Directory ../dist
+          Copy-Item $exe[0].FullName "../dist/CodexQQ-Setup-$version-windows-x64.exe"
+          Copy-Item "$out/codex-qq-desktop.exe" ../dist/verifier.exe
+          Copy-Item src-tauri/resources/licenses/* ../dist/
+          Get-ChildItem ../dist -File | Get-FileHash | Format-List
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
+  regression:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -X utf8 tools/build_resident_app.py
+      - run: python -X utf8 -m unittest discover -s tests -q

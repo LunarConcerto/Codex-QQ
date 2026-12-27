@@ -9,7 +9,7 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = 'IIMovoMII/Codex-QQ'
+REPOSITORY = 'LunarConcerto/Codex-QQ'
 
 def prepare(installer: Path, verifier: Path, output: Path, notes: Path):
     version = json.loads((ROOT/'desktop-app/package.json').read_text(encoding='utf-8'))['version']

@@ -12,14 +12,14 @@ import urllib.error
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = 'IIMovoMII/Codex-QQ'
-RELEASE_TAG = 'v1.5.0-desktop-control.6'
+REPOSITORY = 'LunarConcerto/Codex-QQ'
+RELEASE_TAG = 'v1.5.0-desktop-control.7'
 ASSET_NAME = f'codex-qq-gateway-windows-x64-{RELEASE_TAG}.zip'
 CHECKSUM_NAME = 'SHA256SUMS.txt'
 UPSTREAM_REVISION = '17c61062c2f9ce9bcdd45a2082e491f9743a2770'
-# The immutable .6 binary hash emitted by the successful Windows release job.
+# The immutable .7 binary hash emitted by the successful Windows release job.
 # A downloaded release checksum is not used as its own trust anchor.
-BINARY_SHA256 = '2a93197f99028388b479624f49418c8a41707ceb39fe5c8f25bdde6f76bb90d2'
+BINARY_SHA256 = '100649021e6f09f121aef3c1a4901a8ddc46e30fa5343a04bb04d34e1a7c21ce'
 MAX_DOWNLOAD_BYTES = 100 * 1024 * 1024
 
 
