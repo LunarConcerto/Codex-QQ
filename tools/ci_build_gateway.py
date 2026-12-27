@@ -19,7 +19,7 @@ def run(*args, cwd=None):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description='仅供 GitHub Actions 生成配套网关')
-    parser.add_argument('--version', default='1.5.0-desktop-control.6')
+    parser.add_argument('--version', default='1.5.0-desktop-control.7')
     args = parser.parse_args()
     if os.environ.get('GITHUB_ACTIONS') != 'true':
         raise SystemExit('此入口只用于发布 CI。安装请运行 install.cmd，无需 Go 或源码构建。')
@@ -38,7 +38,7 @@ def main() -> None:
             'https://github.com/chenhg5/cc-connect.git', str(source))
         if run('git', 'rev-parse', 'HEAD', cwd=source) != REVISION:
             raise ValueError('上游标签内容与已核实版本不同，停止构建。')
-        for name in ('metadata.patch', 'delivery.patch', 'minimal-build.patch', 'security.patch', 'group.patch'):
+        for name in ('metadata.patch', 'delivery.patch', 'minimal-build.patch', 'security.patch', 'group.patch', 'completion.patch'):
             patch = str(vendor / name)
             run('git', 'apply', '--check', patch, cwd=source)
             run('git', 'apply', patch, cwd=source)

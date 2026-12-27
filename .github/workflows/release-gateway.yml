@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: '新发布标签，例如 v1.5.0-desktop-control.6；已存在的标签会拒绝覆盖'
+        description: '新发布标签，例如 v1.5.0-desktop-control.7；已存在的标签会拒绝覆盖'
         required: true
-        default: v1.5.0-desktop-control.6
+        default: v1.5.0-desktop-control.7
         type: string
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
     runs-on: windows-latest
     env:
       PYTHONUTF8: '1'
-      GATEWAY_VERSION: 1.5.0-desktop-control.6
+      GATEWAY_VERSION: 1.5.0-desktop-control.7
       RELEASE_TAG: ${{ inputs.release_tag }}
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
           python-version: '3.13'
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.25.x'
+          go-version: '1.27.x'
           cache: false
       - name: 核对发布标签与网关版本
         shell: pwsh
@@ -40,6 +40,8 @@ jobs:
           if ($env:RELEASE_TAG -ne $expected) {
             throw "发布标签必须是 $expected；当前输入 $env:RELEASE_TAG 与二进制内部版本不一致，已停止。"
           }
+      - shell: pwsh
+        run: '"C:\Program Files\Git\usr\bin" >> $env:GITHUB_PATH'
       - name: 核对基线、应用补丁并运行网关专项测试
         run: python -X utf8 tools/ci_build_gateway.py --version $env:GATEWAY_VERSION
       - name: 打包网关、来源信息和校验文件
@@ -67,7 +69,7 @@ jobs:
           - 这是 Codex-QQ 的配套组件，不是未打补丁的上游 cc-connect.exe。
           "@
           Set-Content -Path dist/RELEASE_NOTES.md -Value $notes -Encoding utf8
-          gh release create $tag `
+          gh release create $tag --latest=false `
             dist/codex-qq-gateway-windows-x64-$tag.zip `
             dist/SHA256SUMS.txt `
             --repo $env:GITHUB_REPOSITORY `

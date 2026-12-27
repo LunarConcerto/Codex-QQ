@@ -59,7 +59,7 @@ def main() -> None:
     parser.add_argument('--check-binary', type=Path)
     parser.add_argument('--source', type=Path)
     parser.add_argument('--output', type=Path)
-    parser.add_argument('--version', default='1.5.0-desktop-control.6')
+    parser.add_argument('--version', default='1.5.0-desktop-control.7')
     args = parser.parse_args()
     if args.check_binary:
         verify_binary_metadata(run(args.go, ['version', '-m', str(args.check_binary)]))
@@ -78,7 +78,7 @@ def main() -> None:
     run_checked(args.go, ['test', './agent/acp'], args.source)
     run_checked(args.go, ['test', './platform/qqbot', '-run', '^$'], args.source)
     run_checked(args.go, ['test', './platform/qqbot', '-run',
-                          '^(TestPermissionButton|TestNewPermissionRequest|TestControlFooter|TestC2CMessagesWithoutUserIdentity|TestGroup)'],
+                          '^(TestCompletion|TestPermissionButton|TestNewPermissionRequest|TestControlFooter|TestC2CMessagesWithoutUserIdentity|TestGroup)'],
                 args.source)
     run_checked(args.go, ['test', './core', '-run',
                           '^(TestMetadataDispatchPreservesQueuedEventIdentity|TestHandlePendingPermission_StalePermissionCallback_Dropped)$'],
